@@ -33,9 +33,9 @@ export const SITE_DESCRIPTION =
  * markers are the anchors the bot rewrites — keep them on these lines.
  */
 export const HARNESS_RELEASE = {
-  tag: "v0.18.0", // x-release-tag
-  date: "2026-11-26", // x-release-date
-  url: "https://github.com/harness-mini/harness-mini/releases/tag/v0.18.0", // x-release-url
+  tag: "v0.18.1", // x-release-tag
+  date: "2026-11-30", // x-release-date
+  url: "https://github.com/harness-mini/harness-mini/releases/tag/v0.18.1", // x-release-url
   headline: "Evaluation now runs once per plan: a green slice is verified by a full-suite run, with separate-context review before done only when a criterion needs judgment. JSON slice steps are explicit checks (commands, assertion names, or file/JSON facts), and TDD cites the failing assertion by name.",
 } as const;
 
