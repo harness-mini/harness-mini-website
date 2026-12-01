@@ -158,7 +158,8 @@ ready: ready — slice-002: write the failing 401 test, then bcrypt verification
         <ul>
           <li>
             <code>path: init</code> → the <code>session-init</code> skill:
-            plan-layer work only (funnel, PRD, issues, the twin) —{" "}
+            reuses that entry-gate status output (rerunning only if missing or
+            stale) for plan-layer work only (funnel, PRD, issues, the twin) —{" "}
             <strong>no product code</strong> on this path.
           </li>
           <li>
