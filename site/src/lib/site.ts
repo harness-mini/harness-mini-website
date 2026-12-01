@@ -36,7 +36,7 @@ export const HARNESS_RELEASE = {
   tag: "v0.18.1", // x-release-tag
   date: "2026-11-30", // x-release-date
   url: "https://github.com/harness-mini/harness-mini/releases/tag/v0.18.1", // x-release-url
-  headline: "Evaluation now runs once per plan: a green slice is verified by a full-suite run, with separate-context review before done only when a criterion needs judgment. JSON slice steps are explicit checks (commands, assertion names, or file/JSON facts), and TDD cites the failing assertion by name.",
+  headline: "session-init now reuses the entry-gate harness.sh status result instead of running a duplicate check at session start — rerunning status only when the output is missing or stale (project root or active workboard changed).",
 } as const;
 
 /** Short version string, derived from {@link HARNESS_RELEASE}. */
@@ -96,7 +96,7 @@ export type Skill = {
 
 export const SKILLS: Skill[] = [
   { name: "stage-viewer", stage: "orchestrate", blurb: "The single authority that moves a plan through the FSM. Main-agent only — no sub-agent self-promotes. Documents a plan-stage write ban (convention only) for intake/prd/issues — no product-code edits until the walking skeleton is authorized." },
-  { name: "session-init", stage: "orchestrate", blurb: "Plan-layer playbook for boards where status prints path: init — founder funnel, PRD, issues, the JSON twin. Branches on the board (greenfield · recon seed · stuck stage · broken twin) and enforces the write ban: no product code on this path." },
+  { name: "session-init", stage: "orchestrate", blurb: "Plan-layer playbook for boards where status prints path: init — founder funnel, PRD, issues, the JSON twin. Reuses the entry-gate status result (rerunning only when missing or stale), branches on the board (greenfield · recon seed · stuck stage · broken twin), and enforces the write ban: no product code on this path." },
   { name: "session-coding", stage: "orchestrate", blurb: "Coding playbook for path: coding boards. First turn is a mandatory five-step Getting Bearings anchored on a file-truth report — run session-bearings.sh and quote its output (never restate selected_slice/workboard/last_green from memory) · confirm root: · take selected_slice from the report · app baseline green — never the harness installer · report the slice — then exactly one slice, test-first, routed through evaluate." },
   { name: "ralph-loop", stage: "orchestrate", blurb: "Drive a long-running work → check → repeat loop until criteria pass or a human-judgment flag is raised." },
   { name: "checkpoint", stage: "orchestrate", blurb: "Write a committed handoff while context is sharp. Includes structured Footprint entries, validated source-line snapshots, no-op suppression, and last-green test evidence." },
