@@ -36,7 +36,7 @@ export const HARNESS_RELEASE = {
   tag: "v0.18.2", // x-release-tag
   date: "2026-12-04", // x-release-date
   url: "https://github.com/harness-mini/harness-mini/releases/tag/v0.18.2", // x-release-url
-  headline: "session-init now reuses the entry-gate harness.sh status result instead of running a duplicate check at session start — rerunning status only when the output is missing or stale (project root or active workboard changed).",
+  headline: "The optional PostToolUse hook now records context estimates silently. Manual threshold checks, context reports, and optional last-green stamps are still available.",
 } as const;
 
 /** Short version string, derived from {@link HARNESS_RELEASE}. */

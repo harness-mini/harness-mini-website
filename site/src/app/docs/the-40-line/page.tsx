@@ -240,15 +240,12 @@ export default function FortyLinePage() {
         <h3>3. Measurement — best-effort, to see drift</h3>
         <p>
           <code>~/.harness-mini/bin/ctx.sh &lt;used_tokens&gt; [window]</code> prints{" "}
-          <code>N%</code> and exits 2 at/over threshold. You cannot portably read a
-          model&apos;s internal token counter, so this is an estimate. On hosts
-          that support a PostToolUse hook, the opt-in{" "}
-          <code>~/.harness-mini/bin/ctx-hook.sh</code> adapter does better — it records a{" "}
-          <code>ctx_pct</code> sample after each tool call and nudges you to
-          checkpoint once you cross the line.{" "}
-          <code>harness.sh report</code> then aggregates those samples into a
-          context trend (sample count, max %, crossings) — enough to watch drift
-          in <code>.harness-mini/trace/</code>, not a hard interrupt.
+          <code>N%</code> and exits 2 at or above the threshold. On hosts with
+          PostToolUse support, the opt-in{" "}
+          <code>~/.harness-mini/bin/ctx-hook.sh</code> estimates context from
+          transcript size and records a <code>ctx_pct</code> sample after each
+          tool call. <code>harness.sh report</code> summarizes the sample count,
+          peak estimate, and threshold crossings.
         </p>
 
         <h3>4. Progressive disclosure keeps the baseline low</h3>
@@ -266,10 +263,9 @@ export default function FortyLinePage() {
 
         <h2>Enforcement style</h2>
         <p>
-          <strong>Behavioral + structural</strong>, not a hard runtime kill: agents
-          follow this protocol and the explorer firewall does the heavy lifting.
-          On hosts that support a PostToolUse hook, the opt-in{" "}
-          <code>ctx-hook.sh</code> adds a real-usage tripwire on top.
+          Agents follow the session playbook to decide when to checkpoint and
+          delegate large reads to an explorer. The PostToolUse hook provides
+          telemetry for this workflow.
         </p>
 
         <h2>Entropy: smart context decays</h2>
