@@ -117,7 +117,10 @@ export default function ArchitecturePage() {
           <li>
             <strong>Transition authority:</strong> agents work freely <em>within</em>{" "}
             a stage, but only the <strong>main agent</strong> (via{" "}
-            <code>stage-viewer</code>) advances the FSM. No sub-agent may mark its
+            <code>stage-viewer</code>) advances the FSM. It reuses the
+            entry-gate workboard status while that output is current, and reads
+            an individual plan when details or a stage transition need it. No
+            sub-agent may mark its
             own output “done” — the evaluator gate plus main-agent control is the
             anti-self-praise firewall, extended across the whole lifecycle.
             With v0.18.0, a full-suite run verifies a green slice and evaluation
@@ -163,14 +166,19 @@ ready: ready — slice-002: write the failing 401 test, then bcrypt verification
             <strong>no product code</strong> on this path.
           </li>
           <li>
-            <code>path: coding</code> → the <code>session-coding</code> skill: a
-            mandatory five-step <strong>Getting Bearings</strong> first turn,
-            anchored on the{" "}
-            <code>session-bearings.sh</code> file-truth report — paste its
-            output, never restate <code>selected_slice</code>/
-            <code>workboard</code>/<code>last_green</code> from memory — then
-            exactly <strong>one slice</strong>, test-first, verified against
-            the twin&apos;s <code>steps</code> and routed through{" "}
+            <code>path: coding</code> → the <code>session-coding</code> skill:
+            five <strong>Getting Bearings</strong> checks before product code,
+            anchored on the <code>session-bearings.sh</code> file-truth report.
+            That report is the source for <code>root</code>,{" "}
+            <code>selected_slice</code>, the baseline, and{" "}
+            <code>checkpoint_resume</code> — do not restate those from memory.
+            The turn reports the verified root, exact slice, baseline, and any
+            resume action; include <code>workboard</code> or{" "}
+            <code>last_green</code> only when they explain readiness or a
+            blocker. Then exactly <strong>one slice</strong>: affected groups
+            and known dependents while it is open, or the full suite when those
+            groups cannot cover the diff, then a full-suite close, verified
+            against the twin&apos;s <code>steps</code> and routed through{" "}
             <code>evaluate</code>.
           </li>
           <li>

@@ -33,10 +33,10 @@ export const SITE_DESCRIPTION =
  * markers are the anchors the bot rewrites — keep them on these lines.
  */
 export const HARNESS_RELEASE = {
-  tag: "v0.18.2", // x-release-tag
-  date: "2026-12-04", // x-release-date
-  url: "https://github.com/harness-mini/harness-mini/releases/tag/v0.18.2", // x-release-url
-  headline: "The optional PostToolUse hook now records context estimates silently. Manual threshold checks, context reports, and optional last-green stamps are still available.",
+  tag: "v0.18.3", // x-release-tag
+  date: "2026-12-06", // x-release-date
+  url: "https://github.com/harness-mini/harness-mini/releases/tag/v0.18.3", // x-release-url
+  headline: "Getting Bearings still runs its five checks, then reports the verified root, selected slice, baseline, and any resume action. Slice work checks affected test groups and known dependents; the full suite still closes the slice. stage-viewer reuses the current entry-gate workboard and reads a plan only for details or a stage change.",
 } as const;
 
 /** Short version string, derived from {@link HARNESS_RELEASE}. */
@@ -95,16 +95,16 @@ export type Skill = {
 };
 
 export const SKILLS: Skill[] = [
-  { name: "stage-viewer", stage: "orchestrate", blurb: "The single authority that moves a plan through the FSM. Main-agent only — no sub-agent self-promotes. Documents a plan-stage write ban (convention only) for intake/prd/issues — no product-code edits until the walking skeleton is authorized." },
+  { name: "stage-viewer", stage: "orchestrate", blurb: "The single authority that moves a plan through the FSM. Reuses the entry-gate workboard status while it is current, and reads an individual plan when details or a stage change need it. Main-agent only — no sub-agent self-promotes. Documents a plan-stage write ban (convention only) for intake/prd/issues — no product-code edits until the walking skeleton is authorized." },
   { name: "session-init", stage: "orchestrate", blurb: "Plan-layer playbook for boards where status prints path: init — founder funnel, PRD, issues, the JSON twin. Reuses the entry-gate status result (rerunning only when missing or stale), branches on the board (greenfield · recon seed · stuck stage · broken twin), and enforces the write ban: no product code on this path." },
-  { name: "session-coding", stage: "orchestrate", blurb: "Coding playbook for path: coding boards. First turn is a mandatory five-step Getting Bearings anchored on a file-truth report — run session-bearings.sh and quote its output (never restate selected_slice/workboard/last_green from memory) · confirm root: · take selected_slice from the report · app baseline green — never the harness installer · report the slice — then exactly one slice, test-first, routed through evaluate." },
+  { name: "session-coding", stage: "orchestrate", blurb: "Coding playbook for path: coding boards. Before product code, run the five Getting Bearings checks from session-bearings.sh. The report is the source for root, selected_slice, baseline, and checkpoint_resume — do not restate those from memory. Report the verified root, exact slice, baseline, and any resume action; mention workboard or last_green only when they explain readiness or a blocker. The app baseline must be green — never the harness installer. Then exactly one slice: affected groups and known dependents while it is open (full suite if the mapper cannot cover the diff), full suite at close, routed through evaluate." },
   { name: "ralph-loop", stage: "orchestrate", blurb: "Drive a long-running work → check → repeat loop until criteria pass or a human-judgment flag is raised." },
   { name: "checkpoint", stage: "orchestrate", blurb: "Write a committed handoff while context is sharp. Includes structured Footprint entries, validated source-line snapshots, no-op suppression, and last-green test evidence." },
   { name: "grill-me", stage: "orchestrate", blurb: "Interview the user relentlessly about a plan until every branch of the decision tree is resolved." },
   { name: "founder-check", stage: "intake", blurb: "Greenfield-only gate: who is the user, the smallest valuable slice, the riskiest assumption, the BML loop." },
   { name: "to-prd", stage: "plan", blurb: "Turn a raw idea into an executable PRD — a versioned, agent-readable, testable source of truth." },
   { name: "to-issues", stage: "plan", blurb: "Decompose a PRD into atomic, independently verifiable issues — one vertical slice each, with JSON steps written as commands, assertion names, or file/JSON facts." },
-  { name: "tdd", stage: "implement", blurb: "Red → green → refactor. Never write implementation before a failing test; never refactor on red." },
+  { name: "tdd", stage: "implement", blurb: "Red → green → refactor. Never write implementation before a failing test; never refactor on red. The loop starts with the new assertion's group, then the slice's affected groups and known dependents — or the full suite when the mapper returns all or a changed path is unaccounted for. The full suite still closes the slice." },
   { name: "slice-coding", stage: "implement", blurb: "Vertical (one feature end-to-end first) + horizontal (forward-only layering). Read before writing code." },
   { name: "parallel-slices", stage: "implement", blurb: "The implement stage's write fan-out: once the vertical skeleton passes evaluate, build the independent issues in parallel — one generator each, gated on disjoint file footprints — then a single integration evaluate." },
   { name: "clean-code", stage: "implement", blurb: "The forward quality constraint: intention-revealing names, small functions, no duplication, why-not-what comments." },
