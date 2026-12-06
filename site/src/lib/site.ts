@@ -33,9 +33,9 @@ export const SITE_DESCRIPTION =
  * markers are the anchors the bot rewrites — keep them on these lines.
  */
 export const HARNESS_RELEASE = {
-  tag: "v0.18.2", // x-release-tag
-  date: "2026-12-04", // x-release-date
-  url: "https://github.com/harness-mini/harness-mini/releases/tag/v0.18.2", // x-release-url
+  tag: "v0.18.3", // x-release-tag
+  date: "2026-12-06", // x-release-date
+  url: "https://github.com/harness-mini/harness-mini/releases/tag/v0.18.3", // x-release-url
   headline: "The optional PostToolUse hook now records context estimates silently. Manual threshold checks, context reports, and optional last-green stamps are still available.",
 } as const;
 
