@@ -33,9 +33,9 @@ export const SITE_DESCRIPTION =
  * markers are the anchors the bot rewrites — keep them on these lines.
  */
 export const HARNESS_RELEASE = {
-  tag: "v0.18.3", // x-release-tag
-  date: "2026-12-06", // x-release-date
-  url: "https://github.com/harness-mini/harness-mini/releases/tag/v0.18.3", // x-release-url
+  tag: "v0.19.0", // x-release-tag
+  date: "2026-12-10", // x-release-date
+  url: "https://github.com/harness-mini/harness-mini/releases/tag/v0.19.0", // x-release-url
   headline: "Getting Bearings still runs its five checks, then reports the verified root, selected slice, baseline, and any resume action. Slice work checks affected test groups and known dependents; the full suite still closes the slice. stage-viewer reuses the current entry-gate workboard and reads a plan only for details or a stage change.",
 } as const;
 
