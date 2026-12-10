@@ -240,12 +240,19 @@ export default function FortyLinePage() {
         <h3>3. Measurement — best-effort, to see drift</h3>
         <p>
           <code>~/.harness-mini/bin/ctx.sh &lt;used_tokens&gt; [window]</code> prints{" "}
-          <code>N%</code> and exits 2 at or above the threshold. On hosts with
-          PostToolUse support, the opt-in{" "}
+          <code>N%</code> and exits 2 at or above the threshold. The portable{" "}
+          <code>ctx.sh --estimate [--scope partial|transcript|active] [--window N]</code>{" "}
+          mode reads stdin, reports <code>tokens_est</code> via a bytes/4
+          heuristic, and keeps <code>ctx_est_pct</code> unknown unless scope is{" "}
+          <code>active</code> with an explicit window — it cannot see host-hidden
+          context. On hosts with PostToolUse support, the opt-in{" "}
           <code>~/.harness-mini/bin/ctx-hook.sh</code> estimates context from
           transcript size and records a <code>ctx_pct</code> sample after each
           tool call. <code>harness.sh report</code> summarizes the sample count,
-          peak estimate, and threshold crossings.
+          peak estimate, and threshold crossings. Coding sessions and generators
+          also emit a one-line <code>[progress]</code> footer after each bounded
+          subtask, copying a real estimate (or explicit unknown) — never a
+          fabricated meter.
         </p>
 
         <h3>4. Progressive disclosure keeps the baseline low</h3>
