@@ -605,8 +605,11 @@ function FortyMeter() {
         </div>
       </div>
       <p className="mt-3 font-mono text-xs text-muted-foreground">
-        configurable via HARNESS_CTX_THRESHOLD · estimate with{" "}
-        <span className="text-foreground">~/.harness-mini/bin/ctx.sh &lt;used&gt; [window]</span>
+        configurable via HARNESS_CTX_THRESHOLD · gate with{" "}
+        <span className="text-foreground">ctx.sh &lt;used&gt; [window]</span>
+        {" · "}
+        measure text with{" "}
+        <span className="text-foreground">ctx.sh --estimate</span>
       </p>
     </div>
   );

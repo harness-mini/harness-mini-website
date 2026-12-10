@@ -179,7 +179,11 @@ ready: ready — slice-002: write the failing 401 test, then bcrypt verification
             and known dependents while it is open, or the full suite when those
             groups cannot cover the diff, then a full-suite close, verified
             against the twin&apos;s <code>steps</code> and routed through{" "}
-            <code>evaluate</code>.
+            <code>evaluate</code>. After each bounded subtask and its checks,
+            emit one <code>[progress]</code> footer (slice / task / checks /
+            next) with a real <code>ctx.sh --estimate</code> reading or
+            explicit unknown — generators share the same rule, without stage or{" "}
+            <code>passes</code> authority.
           </li>
           <li>
             A missing/unparseable twin degrades conservatively to{" "}
